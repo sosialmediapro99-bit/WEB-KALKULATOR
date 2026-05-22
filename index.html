@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator HPP & Laba Toko</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid #e67e22;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .section {
+            padding: 25px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 150px;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .input-group input[type="text"],
+        .input-group input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: monospace;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input[type="text"]:focus,
+        .input-group input[type="number"]:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        .result-row {
+            display: grid;
+            grid-template-columns: 1fr 150px;
+            gap: 15px;
+            align-items: center;
+            padding: 12px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .result-row.highlight {
+            background-color: #f8f9fa;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 2px solid #3498db;
+            font-weight: bold;
+            font-size: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .result-value {
+            text-align: right;
+            font-weight: bold;
+            color: #2c3e50;
+            font-family: monospace;
+        }
+
+        .result-row.final {
+            background-color: #ecf7ff;
+            padding: 14px;
+            border-radius: 6px;
+            border: 2px solid #2980b9;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .result-row.success {
+            background-color: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+
+        .result-row.warning {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+        }
+
+        .divider {
+            border-top: 2px dashed #bdc3c7;
+            margin: 15px 0;
+            padding-top: 15px;
+        }
+
+        .summary-table {
+            width: 100%;
+            font-size: 14px;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .summary-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .summary-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .summary-table td:first-child {
+            font-weight: 500;
+        }
+
+        .summary-table td:last-child {
+            text-align: right;
+            font-weight: bold;
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-print {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background-color: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn-reset {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #7f8c8d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(149, 165, 166, 0.4);
+        }
+
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #856404;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+                border-radius: 0;
+            }
+
+            .btn-group {
+                display: none;
+            }
+
+            .input-group input {
+                border: none;
+                background: transparent;
+            }
+
+            .note {
+                display: none;
+            }
+
+            .header {
+                page-break-after: avoid;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .btn-group {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+
+            .result-row {
+                grid-template-columns: 1fr;
+            }
+
+            .result-value {
+                text-align: left;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <h1>🧾 KALKULATOR HPP & LABA TOKO</h1>
+        <p>Harga Pokok Penjualan & Perhitungan Keuntungan</p>
+    </div>
+
+    <!-- 1. Data Produk -->
+    <div class="section">
+        <div class="section-title">📦 Data Produk</div>
+        <div class="input-group">
+            <label>Nama Produk</label>
+            <input type="text" id="productName" value="Keripik Pisang" placeholder="Masukkan nama produk">
+        </div>
+        <div class="input-group">
+            <label>Jumlah Produksi (pcs)</label>
+            <input type="number" id="quantity" value="100" min="1" oninput="calculate()">
+        </div>
+    </div>
+
+    <!-- 2. Biaya Bahan Baku -->
+    <div class="section">
+        <div class="section-title">🛒 Biaya Bahan Baku</div>
+        <div class="input-group">
+            <label>Pisang (Bahan Utama)</label>
+            <input type="number" id="costPisang" value="50000" min="0" oninput="calculate()">
+        </div>
+        <div class="input-group">
+            <label>Minyak Goreng</label>
+            <input type="number" id="costMinyak" value="25000" min="0" oninput="calculate()">
+        </div>
+        <div class="input-group">
+            <label>Bumbu & Garam</label>
+            <input type="number" id="costBumbu" value="15000" min="0" oninput="calculate()">
+        </div>
+        <div class="input-group">
+            <label>Plastik Kemasan</label>
+            <input type="number" id="costPlastik" value="10000" min="0" oninput="calculate()">
+        </div>
+
+        <div class="result-row highlight">
+            <span>Total Biaya Bahan Baku</span>
+            <span class="result-value" id="totalBahan">Rp 100.000</span>
+        </div>
+    </div>
+
+    <!-- 3. Biaya Operasional -->
+    <div class="section">
+        <div class="section-title">💸 Biaya Operasional</div>
+        <div class="input-group">
+            <label>Biaya Gas Memasak</label>
+            <input type="number" id="costGas" value="20000" min="0" oninput="calculate()">
+        </div>
+        <div class="input-group">
+            <label>Biaya Listrik</label>
+            <input type="number" id="costListrik" value="10000" min="0" oninput="calculate()">
+        </div>
+        <div class="input-group">
+            <label>Biaya Transport/Pengiriman</label>
+            <input type="number" id="costTransport" value="20000" min="0" oninput="calculate()">
+        </div>
+
+        <div class="result-row highlight">
+            <span>Total Biaya Operasional</span>
+            <span class="result-value" id="totalOps">Rp 50.000</span>
+        </div>
+    </div>
+
+    <!-- 4. Total Modal Produksi -->
+    <div class="section">
+        <div class="section-title">📊 Total Modal Produksi</div>
+        <div class="note">
+            <strong>Rumus:</strong> Total Modal = Biaya Bahan Baku + Biaya Operasional
+        </div>
+        <div class="result-row final success">
+            <span>💰 Total Modal Investasi</span>
+            <span class="result-value" id="totalModal">Rp 150.000</span>
+        </div>
+    </div>
+
+    <!-- 5. Harga Pokok Penjualan (HPP) -->
+    <div class="section">
+        <div class="section-title">📈 Harga Pokok Penjualan (HPP)</div>
+        <div class="note">
+            <strong>Rumus:</strong> HPP per unit = Total Modal ÷ Jumlah Produksi
+        </div>
+        <div class="result-row final">
+            <span>🔢 HPP (Harga Pokok) per pcs</span>
+            <span class="result-value" id="hppPerUnit">Rp 1.500</span>
+        </div>
+    </div>
+
+    <!-- 6. Penentuan Harga Jual -->
+    <div class="section">
+        <div class="section-title">💰 Penentuan Harga Jual</div>
+        <div class="input-group">
+            <label>Target Keuntungan per pcs</label>
+            <input type="number" id="profitTarget" value="1000" min="0" oninput="calculate()">
+        </div>
+        <div class="note">
+            <strong>Rumus:</strong> Harga Jual = HPP + Target Keuntungan per pcs
+        </div>
+        <div class="result-row final warning">
+            <span>🏷️ Harga Jual (Selling Price) per pcs</span>
+            <span class="result-value" id="sellingPrice" style="color: #856404;">Rp 2.500</span>
+        </div>
+    </div>
+
+    <!-- 7. Kesimpulan & Ringkasan Keuntungan -->
+    <div class="section">
+        <div class="section-title">✅ Kesimpulan Perhitungan</div>
+        <table class="summary-table">
+            <tr>
+                <td>Nama Produk</td>
+                <td style="font-family: monospace;" id="summaryProduct">Keripik Pisang</td>
+            </tr>
+            <tr>
+                <td>Jumlah Produksi</td>
+                <td style="font-family: monospace;" id="summaryQuantity">100 pcs</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td><strong>Total Modal Investasi</strong></td>
+                <td style="font-weight: bold; color: #2c3e50;" id="summaryTotalModal">Rp 150.000</td>
+            </tr>
+            <tr>
+                <td>HPP per Produk</td>
+                <td id="summaryHPP">Rp 1.500</td>
+            </tr>
+            <tr>
+                <td>Harga Jual per pcs</td>
+                <td style="color: #27ae60;" id="summarySellPrice">Rp 2.500</td>
+            </tr>
+            <tr>
+                <td>Keuntungan per pcs</td>
+                <td style="color: #2980b9;" id="summaryProfitPerUnit">Rp 1.000</td>
+            </tr>
+            <tr style="background-color: #d4edda; font-weight: bold;">
+                <td>📊 Estimasi Laba Kotor Total</td>
+                <td style="color: #155724; font-weight: bold;" id="summaryTotalProfit">Rp 100.000</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Tombol Aksi -->
+    <div class="btn-group">
+        <button class="btn btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <button class="btn btn-reset" onclick="resetForm()">🔄 Reset Form</button>
+    </div>
+</div>
+
+<script>
+    // Fungsi untuk memformat angka menjadi Rupiah
+    function formatRupiah(angka) {
+        if (isNaN(angka) || angka === null || angka === '') {
+            return 'Rp 0';
+        }
+
+        var numberString = Math.floor(angka).toString().replace(/[^,\d]/g, '');
+        var split = numberString.split(',');
+        var sisa = split[0].length % 3;
+        var rupiah = split[0].substr(0, sisa);
+        var ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+        if (ribuan) {
+            var separator = sisa ? '.' : '';
+            rupiah += separator + ribuan.join('.');
+        }
+
+        return 'Rp ' + rupiah;
+    }
+
+    // Fungsi utama untuk menghitung semua nilai
+    function calculate() {
+        // Ambil nilai input
+        var productName = document.getElementById('productName').value || 'Produk';
+        var quantity = parseInt(document.getElementById('quantity').value) || 0;
+        var costPisang = parseInt(document.getElementById('costPisang').value) || 0;
+        var costMinyak = parseInt(document.getElementById('costMinyak').value) || 0;
+        var costBumbu = parseInt(document.getElementById('costBumbu').value) || 0;
+        var costPlastik = parseInt(document.getElementById('costPlastik').value) || 0;
+        var costGas = parseInt(document.getElementById('costGas').value) || 0;
+        var costListrik = parseInt(document.getElementById('costListrik').value) || 0;
+        var costTransport = parseInt(document.getElementById('costTransport').value) || 0;
+        var profitTarget = parseInt(document.getElementById('profitTarget').value) || 0;
+
+        // Hitung total biaya bahan baku
+        var totalBahan = costPisang + costMinyak + costBumbu + costPlastik;
+
+        // Hitung total biaya operasional
+        var totalOps = costGas + costListrik + costTransport;
+
+        // Hitung total modal
+        var totalModal = totalBahan + totalOps;
+
+        // Hitung HPP per unit
+        var hppPerUnit = quantity > 0 ? Math.round(totalModal / quantity) : 0;
+
+        // Hitung harga jual
+        var sellingPrice = hppPerUnit + profitTarget;
+
+        // Hitung total keuntungan
+        var totalProfit = (quantity * profitTarget);
+
+        // Update DOM - Bagian Perhitungan
+        document.getElementById('totalBahan').textContent = formatRupiah(totalBahan);
+        document.getElementById('totalOps').textContent = formatRupiah(totalOps);
+        document.getElementById('totalModal').textContent = formatRupiah(totalModal);
+        document.getElementById('hppPerUnit').textContent = formatRupiah(hppPerUnit);
+        document.getElementById('sellingPrice').textContent = formatRupiah(sellingPrice);
+
+        // Update DOM - Bagian Summary/Kesimpulan
+        document.getElementById('summaryProduct').textContent = productName;
+        document.getElementById('summaryQuantity').textContent = quantity.toLocaleString('id-ID') + ' pcs';
+        document.getElementById('summaryTotalModal').textContent = formatRupiah(totalModal);
+        document.getElementById('summaryHPP').textContent = formatRupiah(hppPerUnit);
+        document.getElementById('summarySellPrice').textContent = formatRupiah(sellingPrice);
+        document.getElementById('summaryProfitPerUnit').textContent = formatRupiah(profitTarget);
+        document.getElementById('summaryTotalProfit').textContent = formatRupiah(totalProfit);
+    }
+
+    // Fungsi untuk reset form ke nilai awal
+    function resetForm() {
+        document.getElementById('productName').value = 'Keripik Pisang';
+        document.getElementById('quantity').value = 100;
+        document.getElementById('costPisang').value = 50000;
+        document.getElementById('costMinyak').value = 25000;
+        document.getElementById('costBumbu').value = 15000;
+        document.getElementById('costPlastik').value = 10000;
+        document.getElementById('costGas').value = 20000;
+        document.getElementById('costListrik').value = 10000;
+        document.getElementById('costTransport').value = 20000;
+        document.getElementById('profitTarget').value = 1000;
+
+        calculate();
+        alert('Form berhasil direset ke nilai awal!');
+    }
+
+    // Jalankan calculate saat halaman pertama kali dimuat
+    window.addEventListener('load', function() {
+        calculate();
+    });
+
+    // Tambah listener untuk perubahan input teks produk
+    document.getElementById('productName').addEventListener('change', function() {
+        calculate();
+    });
+</script>
+
+</body>
+</html>
